@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM – ADVOCLIQUE Marketing Jurídico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0B1623; --navy2: #142535; --navy3: #1C3858;
+      --gold: #C9A050; --gold-l: #EFC367;
+      --white: #fff; --off: #F3F5F9;
+      --gray: #8A9BB0; --gray-b: #D5DCE8;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--off); color: var(--navy); }
+
+    /* LAYOUT */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 220px; background: var(--navy); flex-shrink: 0;
+      display: flex; flex-direction: column; padding: 28px 0 24px;
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+    }
+    .logo { padding: 0 24px 28px; }
+    .logo .mark { font-size: 15px; font-weight: 800; color: var(--gold); letter-spacing: .06em; }
+    .logo .sub  { font-size: 8px; color: var(--gray); letter-spacing: .16em; margin-top: 2px; }
+
+    .nav-lbl { font-size: 9px; font-weight: 600; color: var(--gray); letter-spacing: .14em; padding: 0 24px; margin-bottom: 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 24px; font-size: 13px; font-weight: 500; color: var(--gray);
+      cursor: pointer; border-left: 3px solid transparent; transition: all .15s;
+    }
+    .nav-item:hover { color: var(--white); background: rgba(255,255,255,.05); }
+    .nav-item.active { color: var(--gold); border-left-color: var(--gold); background: rgba(201,160,80,.08); }
+
+    .sidebar-footer { margin-top: auto; padding: 20px 24px 0; border-top: 1px solid var(--navy3); }
+    .sidebar-footer a { display: block; font-size: 12px; color: var(--gray); text-decoration: none; padding: 8px 0; transition: color .15s; }
+    .sidebar-footer a:hover { color: var(--gold-l); }
+
+    /* CONTENT */
+    .content { margin-left: 220px; flex: 1; display: flex; flex-direction: column; }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--white); border-bottom: 1px solid var(--gray-b);
+      padding: 16px 32px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .topbar h1 { font-size: 18px; font-weight: 700; }
+    .topbar-r { display: flex; gap: 10px; }
+
+    .btn {
+      padding: 8px 16px; border-radius: 8px; font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 600; cursor: pointer; border: none; transition: all .15s;
+    }
+    .btn-gold    { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-l); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--gray-b); color: var(--navy); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-red { background: #fee2e2; color: #b91c1c; border: none; }
+    .btn-red:hover { background: #fecaca; }
+
+    /* STATS */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px; padding: 22px 32px 0;
+    }
+    .stat-box {
+      background: var(--white); border-radius: 12px; padding: 18px 20px;
+      border: 1px solid var(--gray-b);
+    }
+    .stat-box .v { font-size: 30px; font-weight: 800; color: var(--navy); }
+    .stat-box .l { font-size: 12px; color: var(--gray); margin-top: 2px; font-weight: 500; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+    /* FILTERS */
+    .filters {
+      background: var(--white); border-radius: 12px;
+      margin: 16px 32px 0; padding: 14px 18px; border: 1px solid var(--gray-b);
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .filters input, .filters select {
+      padding: 8px 12px; border: 1.5px solid var(--gray-b); border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 13px; color: var(--navy); outline: none;
+      transition: border-color .15s;
+    }
+    .filters input:focus, .filters select:focus { border-color: var(--gold); }
+    .filters input { width: 220px; }
+    .f-lbl { font-size: 12px; font-weight: 600; color: var(--gray); }
+
+    /* TABLE */
+    .table-wrap {
+      margin: 14px 32px 32px; background: var(--white);
+      border-radius: 12px; border: 1px solid var(--gray-b); overflow: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    thead tr { background: var(--off); }
+    thead th {
+      padding: 11px 14px; text-align: left; font-size: 11px;
+      font-weight: 700; color: var(--gray); letter-spacing: .06em;
+      border-bottom: 1px solid var(--gray-b); white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-b); transition: background .1s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafbfd; }
+    tbody td { padding: 11px 14px; font-size: 13px; vertical-align: middle; }
+    .td-name { font-weight: 600; }
+    .td-sm   { font-size: 12px; color: var(--gray); }
+    .tag { font-size: 11px; background: var(--off); color: var(--navy); padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+
+    /* BADGES */
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .b-novo     { background: #dbeafe; color: #1d4ed8; }
+    .b-contato  { background: #fef3c7; color: #92400e; }
+    .b-qualif   { background: #d1fae5; color: #065f46; }
+    .b-fechado  { background: #ede9fe; color: #5b21b6; }
+    .b-perdido  { background: #fee2e2; color: #991b1b; }
+
+    /* ACTIONS */
+    .td-act { display: flex; gap: 6px; }
+    .btn-ic {
+      background: transparent; border: 1px solid var(--gray-b);
+      border-radius: 6px; padding: 5px 8px; cursor: pointer; font-size: 13px; transition: all .15s;
+    }
+    .btn-ic:hover { border-color: var(--gold); background: rgba(201,160,80,.07); }
+    .btn-ic.del:hover { border-color: #ef4444; background: rgba(239,68,68,.07); }
+
+    /* EMPTY */
+    .empty { padding: 60px; text-align: center; color: var(--gray); }
+    .empty .ico { font-size: 40px; margin-bottom: 12px; }
+
+    /* MODAL */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200;
+      display: none; align-items: center; justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 16px; padding: 32px 36px;
+      width: 500px; max-width: 95vw; box-shadow: 0 32px 80px rgba(0,0,0,.25);
+    }
+    .modal h3   { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .modal .sub { font-size: 13px; color: var(--gray); margin-bottom: 22px; }
+    .modal-f    { margin-bottom: 14px; }
+    .modal-f label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .modal-f select, .modal-f textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--gray-b);
+      border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 13px;
+      color: var(--navy); outline: none; resize: vertical;
+    }
+    .modal-f select:focus, .modal-f textarea:focus { border-color: var(--gold); }
+    .modal-act { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(60px);
+      background: var(--navy); color: var(--white); padding: 12px 24px;
+      border-radius: 10px; font-size: 13px; font-weight: 500; z-index: 999;
+      opacity: 0; transition: all .3s;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="mark">ADVOCLIQUE</div>
+      <div class="sub">MARKETING JURÍDICO</div>
+    </div>
+    <div class="nav-lbl">MENU</div>
+    <div class="nav-item active">📋&nbsp; Leads / CRM</div>
+    <div class="nav-item" onclick="exportCSV()">📥&nbsp; Exportar CSV</div>
+    <div class="nav-item" onclick="confirmClear()">🗑️&nbsp; Limpar tudo</div>
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank">🌐 Ver Formulário →</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="topbar">
+      <h1>Painel de Leads</h1>
+      <div class="topbar-r">
+        <button class="btn btn-outline" onclick="exportCSV()">📥 Exportar CSV</button>
+        <button class="btn btn-gold" onclick="render()">↻ Atualizar</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row" id="statsRow"></div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <span class="f-lbl">Filtrar:</span>
+      <input type="text" id="fBusca" placeholder="🔍  Nome ou telefone..." oninput="render()" />
+      <select id="fStatus" onchange="render()">
+        <option value="">Todos os status</option>
+        <option>Novo</option>
+        <option>Em contato</option>
+        <option>Qualificado</option>
+        <option>Fechado</option>
+        <option>Perdido</option>
+      </select>
+      <select id="fArea" onchange="render()">
+        <option value="">Todas as áreas</option>
+        <option>Direito Trabalhista</option>
+        <option>Direito de Família</option>
+        <option>Direito Penal</option>
+        <option>Direito Cível</option>
+        <option>Direito Tributário</option>
+        <option>Direito Empresarial / Societário</option>
+        <option>Direito Imobiliário</option>
+        <option>Direito do Consumidor</option>
+        <option>Direito Previdenciário / INSS</option>
+        <option>Direito de Trânsito</option>
+        <option>Direito Bancário</option>
+        <option>Direito Ambiental</option>
+        <option>Direito Digital</option>
+        <option>Direito Médico / Saúde</option>
+        <option>Inventário e Planejamento Sucessório</option>
+        <option>Outra área</option>
+      </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>NOME</th><th>TELEFONE</th><th>ÁREA</th>
+            <th>FATURAMENTO</th><th>STATUS</th><th>DATA</th><th>AÇÕES</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDIÇÃO -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <h3>✏️ Editar Lead</h3>
+    <div class="sub" id="mSub"></div>
+    <div class="modal-f">
+      <label>Status</label>
+      <select id="mStatus">
+        <option>Novo</option>
+        <option>Em contato</option>
+        <option>Qualificado</option>
+        <option>Fechado</option>
+        <option>Perdido</option>
+      </select>
+    </div>
+    <div class="modal-f">
+      <label>Anotações internas</label>
+      <textarea id="mNotas" rows="4" placeholder="Ex: Ligou às 14h, interesse no pacote mensal..."></textarea>
+    </div>
+    <div class="modal-act">
+      <button class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-gold" onclick="saveModal()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── URL do Google Apps Script — substitua pelo seu ─────────
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEvR2AAplQT6qhHty-KJSOASNAhwNMZld1nz-x2IRBjGJJZCx9jcg4qBo1Yu5Pk5Yq9w/exec';
+
+  let allLeads = [];
+  let editId   = null;
+
+  const badgeCls = {
+    'Novo': 'b-novo', 'Em contato': 'b-contato',
+    'Qualificado': 'b-qualif', 'Fechado': 'b-fechado', 'Perdido': 'b-perdido'
+  };
+
+  // ── Toast ────────────────────────────────────────────────
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function esc(s = '') {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // ── Buscar leads do Google Sheets ────────────────────────
+  async function fetchLeads() {
+    document.getElementById('tbody').innerHTML =
+      '<tr><td colspan="8" class="loading">Carregando leads...</td></tr>';
+    try {
+      const res  = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      allLeads   = Array.isArray(data) ? data : [];
+      render();
+    } catch (err) {
+      document.getElementById('tbody').innerHTML =
+        `<tr><td colspan="8"><div class="empty"><div class="ico">⚠️</div>
+          <p>Erro ao carregar. Verifique se a URL do Apps Script está correta no arquivo.</p>
+         </div></td></tr>`;
+    }
+  }
+
+  // ── Stats ────────────────────────────────────────────────
+  function renderStats(leads) {
+    const stats = [
+      { v: leads.length,                                         l: 'Total de Leads', c: '#0B1623' },
+      { v: leads.filter(l => l.status === 'Novo').length,       l: '🔵 Novos',       c: '#1d4ed8' },
+      { v: leads.filter(l => l.status === 'Em contato').length, l: '🟡 Em contato',  c: '#92400e' },
+      { v: leads.filter(l => l.status === 'Fechado').length,    l: '🟣 Fechados',    c: '#5b21b6' },
+    ];
+    document.getElementById('statsRow').innerHTML = stats.map(s =>
+      `<div class="stat-box"><div class="v" style="color:${s.c}">${s.v}</div><div class="l">${s.l}</div></div>`
+    ).join('');
+  }
+
+  // ── Renderizar tabela ─────────────────────────────────────
+  function render() {
+    let leads   = [...allLeads];
+    const busca  = (document.getElementById('fBusca').value || '').toLowerCase();
+    const status = document.getElementById('fStatus').value;
+    const area   = document.getElementById('fArea').value;
+
+    if (busca)  leads = leads.filter(l => l.nome.toLowerCase().includes(busca) || l.telefone.includes(busca));
+    if (status) leads = leads.filter(l => l.status === status);
+    if (area)   leads = leads.filter(l => l.area === area);
+
+    renderStats(allLeads);
+
+    const tbody = document.getElementById('tbody');
+    if (!leads.length) {
+      tbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="ico">📭</div><p>Nenhum lead encontrado.</p></div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = leads.map(l => `
+      <tr>
+        <td class="td-sm">${esc(l.id.toString().slice(-5))}</td>
+        <td>
+          <div class="td-name">${esc(l.nome)}</div>
+          ${l.notas ? `<div class="td-sm" style="margin-top:2px">📝 ${esc(l.notas.slice(0,40))}${l.notas.length>40?'…':''}</div>` : ''}
+        </td>
+        <td class="td-sm">${esc(l.telefone)}</td>
+        <td><span class="tag">${esc(l.area)}</span></td>
+        <td class="td-sm" style="font-size:11px">${esc(l.faturamento)}</td>
+        <td><span class="badge ${badgeCls[l.status]||'b-novo'}">${esc(l.status)}</span></td>
+        <td class="td-sm">${esc(l.data||'—')}</td>
+        <td>
+          <div class="td-act">
+            <button class="btn-ic" onclick='openModal(${JSON.stringify(l.id)})' title="Editar">✏️</button>
+            <button class="btn-ic" onclick="openWA('${esc(l.telefone)}')" title="WhatsApp">💬</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  // ── Modal ─────────────────────────────────────────────────
+  function openModal(id) {
+    const lead = allLeads.find(l => String(l.id) === String(id));
+    if (!lead) return;
+    editId = id;
+    document.getElementById('mSub').textContent = `${lead.nome} — ${lead.area}`;
+    document.getElementById('mStatus').value = lead.status || 'Novo';
+    document.getElementById('mNotas').value  = lead.notas  || '';
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('overlay')) {
+      document.getElementById('overlay').classList.remove('open');
+      editId = null;
+    }
+  }
+  async function saveModal() {
+    if (!editId) return;
+    const status = document.getElementById('mStatus').value;
+    const notas  = document.getElementById('mNotas').value;
+
+    // Atualiza localmente para resposta imediata
+    const lead = allLeads.find(l => String(l.id) === String(editId));
+    if (lead) { lead.status = status; lead.notas = notas; }
+
+    // Envia atualização para o Google Sheets
+    const params = new URLSearchParams({ action: 'update', id: editId, status, notas });
+    fetch(SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString(),
+    });
+
+    closeModal();
+    render();
+    toast('✅ Lead atualizado!');
+  }
+
+  // ── WhatsApp ──────────────────────────────────────────────
+  function openWA(tel) { window.open(`https://wa.me/55${tel.replace(/\D/g,'')}`, '_blank'); }
+
+  // ── Exportar CSV ──────────────────────────────────────────
+  function exportCSV() {
+    if (!allLeads.length) { toast('Nenhum lead para exportar.'); return; }
+    const header = 'ID,Nome,Telefone,Área,Faturamento,Status,Notas,Data\n';
+    const rows   = allLeads.map(l =>
+      `"${l.id}","${l.nome}","${l.telefone}","${l.area}","${l.faturamento}","${l.status}","${(l.notas||'').replace(/"/g,'""')}","${l.data}"`
+    ).join('\n');
+    const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+    const url  = URL.createObjectURL(blob);
+    Object.assign(document.createElement('a'), { href: url, download: 'leads-advoclique.csv' }).click();
+    URL.revokeObjectURL(url);
+    toast('📥 CSV exportado!');
+  }
+
+  function confirmClear() { toast('Para apagar, exclua as linhas direto na planilha do Google.'); }
+
+  // Init
+  fetchLeads();
+  setInterval(fetchLeads, 30000);
+</script>
+</body>
+</html>
